@@ -1,4 +1,7 @@
 venv/
 data/
 *.csv
+
+# Ignore all pkl files EXCEPT your trained model
 *.pkl
+!models/fraud_model.pkl
