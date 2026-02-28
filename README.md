@@ -1,60 +1,67 @@
-🛡️ Sentinel: AI Fraud Auditor
+**🛡️ Sentinel:** AI Fraud Auditor
+
 Sentinel is a real-time financial fraud detection system designed to identify fraudulent patterns in massive transactional datasets. By leveraging XGBoost and SMOTE, this system identifies behavioral anomalies and mathematical discrepancies that traditional rule-based systems might miss.
 
 🚀 Key Technical Features
-High-Performance Classification: Built with XGBoost, providing high accuracy and speed for tabular financial data.
 
-Handling Class Imbalance: Implements SMOTE (Synthetic Minority Over-sampling Technique) to synthetically balance the dataset, ensuring the model learns rare fraud patterns (0.1% of data).
+**High-Performance Classification:** Built with XGBoost, providing high accuracy and speed for tabular financial data.
 
-Advanced Feature Engineering: Custom logic to detect "Balance Errors" where transaction amounts do not align with account balance changes.
+**Handling Class Imbalance:** Implements SMOTE (Synthetic Minority Over-sampling Technique) to synthetically balance the dataset, ensuring the model learns rare fraud patterns (0.1% of data).
 
-Interactive Dashboard: A Streamlit-based UI for real-time risk scoring and transaction auditing.
+**Advanced Feature Engineering:** Custom logic to detect "Balance Errors" where transaction amounts do not align with account balance changes.
+
+**Interactive Dashboard:** A Streamlit-based UI for real-time risk scoring and transaction auditing.
 
 🛠️ Tech Stack
-Language: Python 3.11+
+## Language: Python 3.11+
 
-Machine Learning: XGBoost, Scikit-learn, Imbalanced-learn
+**Machine Learning:** XGBoost, Scikit-learn, Imbalanced-learn
 
-Data Processing: Pandas, NumPy
+**Data Processing:** Pandas, NumPy
 
-Interface: Streamlit
+**Interface:** Streamlit
 
-Serialization: Joblib
+**Serialization:** Joblib
 
-📂 Project Structure
-Plaintext
+## 📂 Project Structure
+```text
 fraud-detection-system/
-├── data/               # Project dataset (Added to .gitignore)
-├── models/             # Serialized XGBoost (.pkl) model
-├── src/                
-│   ├── __init__.py     # Package initializer
-│   └── features.py     # Feature engineering logic (Balance errors, Hour)
-├── app.py              # Streamlit Web Application
+├── app.py              # Main Streamlit web application
 ├── train_model.py      # Training pipeline with SMOTE & XGBoost
 ├── test_logic.py       # Unit test for feature engineering
-└── requirements.txt    # Project dependencies
-🚦 Installation & Usage
-1. Environment Setup
-PowerShell
-# Create and activate virtual environment
+├── requirements.txt    # List of dependencies for deployment
+├── .gitignore          # Prevents venv and large CSV files from being uploaded
+├── README.md           # Project documentation
+├── models/             # Folder containing the serialized XGBoost (.pkl) model
+├── src/                # Source folder for modular logic
+│   └── features.py     # Feature engineering logic (Balance errors, Hour)
+└── data/               # Folder for the raw PaySim CSV dataset
+```
+# 🚦 Installation & Usage
+# 1. Environment Setup
+
+**Create and activate virtual environment**
+
 python -m venv venv
 .\venv\Scripts\activate
 
-# Install dependencies
+**Install dependencies**
+
 pip install -r requirements.txt
-2. Model Training
+
+## 2. Model Training
 Ensure the dataset is located in data/fraud_data.csv and run:
 
-PowerShell
 python train_model.py
-3. Run the Auditor
+
+## 3. Run the Auditor
 Launch the interactive dashboard:
 
-PowerShell
 python -m streamlit run app.py
-📊 Evaluation & Results
-The Problem: Standard accuracy is misleading in fraud detection because 99.9% of transactions are legitimate.
 
-The Solution: This project focuses on Recall—minimizing "False Negatives" to ensure as much fraud is caught as possible.
+# 📊 Evaluation & Results
+**The Problem:** Standard accuracy is misleading in fraud detection because 99.9% of transactions are legitimate.
 
-Top Predictors: The model identified Total Liquidation (transactions leaving a $0 balance) and Balance Discrepancies as the strongest indicators of fraud.s
+**The Solution:** This project focuses on Recall—minimizing "False Negatives" to ensure as much fraud is caught as possible.
+
+**Top Predictors:** The model identified Total Liquidation (transactions leaving a $0 balance) and Balance Discrepancies as the strongest indicators of fraud.s
